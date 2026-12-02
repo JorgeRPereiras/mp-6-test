@@ -1,4 +1,36 @@
 import SignOutButton from "@/components/SignOutButton";
+import styled from "styled-components";
+
+const StyledCard = styled.div`
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 5%;
+    width: 50%;
+    background-color: #3F4E4F;
+    border: 2px solid #2C3639;
+    border-radius: 12px;
+    text-align: center;
+`;
+
+const StyledImage = styled.img`
+    border-radius: 50%;
+    max-width: 30%;
+    border: 3px solid #2C3639;
+`;
+
+const StyledName = styled.p`
+    font-size: calc(2px + 1vw);
+    font-weight: 700;
+    padding: 1%;
+    color: #DCD7C9;
+`;
+
+const StyledEmail = styled.p`
+    color: #DCD7C9;
+    padding: 1%;
+    font-size: calc(2px + 1vw);
+`;
 
 type UserCardProps = {
     user: {
@@ -10,14 +42,13 @@ type UserCardProps = {
 
 export default function UserCard({ user }: UserCardProps) {
     return (
-        <div>
+        <StyledCard>
             {user.image && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={user.image} alt="Profile picture" width={96} height={96} />
+                <StyledImage src={user.image} alt="Profile picture" />
             )}
-            <p><strong>Name:</strong> {user.name ?? "Not provided"}</p>
-            <p><strong>Email:</strong> {user.email ?? "Not provided"}</p>
+            <StyledName><strong>Name:</strong> {user.name ?? "Not provided"}</StyledName>
+            <StyledEmail><strong>Email:</strong> {user.email ?? "Not provided"}</StyledEmail>
             <SignOutButton />
-        </div>
+        </StyledCard>
     );
 }

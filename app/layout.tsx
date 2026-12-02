@@ -2,13 +2,22 @@ import React from "react";
 
 export default function RootLayout(
     {children,}:
-        Readonly<{children: React.ReactNode;}>
+    Readonly<{children: React.ReactNode;}>
 ){
     return(
         <html lang="en">
-            <body>
-                {children}
-            </body>
+        <head>
+            <style>{`
+                        *{
+                        margin: 0;
+                        box-sizing: border-box;
+                    }
+                    `}</style>
+            <title>CS303 | MP6</title>
+        </head>
+        <body>
+        {children}
+        </body>
         </html>
     );
 }
