@@ -22,6 +22,7 @@ export default function SignOutButton() {
         <StyledForm
             action={async () => {
                 "use server";
+                //after signing out, send the user back to the home page
                 await signOut({ redirectTo: "/" });
             }}
         >

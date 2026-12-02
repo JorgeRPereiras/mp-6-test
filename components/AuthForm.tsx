@@ -30,9 +30,11 @@ const StyledButton = styled.button`
 export default function AuthForm() {
     return (
         <PageWrapper>
+            {/* starts the GitHub OAuth flow */}
             <form
                 action={async () => {
                     "use server";
+                    //after sign in, send the user to the profile page
                     await signIn("github", { redirectTo: "/profile" });
                 }}
             >

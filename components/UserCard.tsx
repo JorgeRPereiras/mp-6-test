@@ -32,6 +32,7 @@ const StyledEmail = styled.p`
     font-size: calc(2px + 1.5vw);
 `;
 
+//the card receives the user object from the profile page
 type UserCardProps = {
     user: {
         name?: string | null;
@@ -43,11 +44,14 @@ type UserCardProps = {
 export default function UserCard({ user }: UserCardProps) {
     return (
         <StyledCard>
+            {/* show the profile picture only if the user has one */}
             {user.image && (
                 <StyledImage src={user.image} alt="Profile picture" />
             )}
+            {/* fall back to a message if GitHub did not provide the name or email */}
             <StyledName>{user.name ?? "Not provided"}</StyledName>
             <StyledEmail>{user.email ?? "Not provided"}</StyledEmail>
+            {/* sign out button inside the card */}
             <SignOutButton />
         </StyledCard>
     );
