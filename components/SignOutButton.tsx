@@ -12,7 +12,6 @@ const StyledButton = styled.button`
     color: #2C3639;
     border: 2px solid #A27B5C;
     border-radius: 12px;
-    padding: 5%;
     width: 50%;
     font: bold calc(2px + 1vw) Verdana, Arial, Helvetica, sans-serif;
     cursor: pointer;
