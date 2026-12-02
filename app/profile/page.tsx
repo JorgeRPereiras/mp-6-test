@@ -10,7 +10,7 @@ const PageWrapper = styled.div`
     /*vertical margin of (0) and horizontal margin in (auto)*/
     margin: 0 auto;
     /*font in form of [font-style] [font-variant] [font-weight] [font-size] [font-family]*/
-    font: normal small-caps bold calc(2px + 1.5vw) arial, helvetica, sans-serif;
+    font: normal small-caps bold calc(2px + 1.5vw) verdana, arial, helvetica, sans-serif;
     /*No white spaces at the bottom*/
     height: 100vh;
     display: flex;
@@ -30,7 +30,7 @@ export default async function ProfilePage() {
 
     return (
         <PageWrapper>
-            <StyledTitle>Your Profile</StyledTitle>
+            <StyledTitle>YOUR PROFILE</StyledTitle>
             <UserCard user={session.user} />
         </PageWrapper>
     );

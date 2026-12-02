@@ -20,7 +20,7 @@ const StyledImage = styled.img`
 `;
 
 const StyledName = styled.p`
-    font-size: calc(2px + 1vw);
+    font-size: calc(2px + 1.5vw);
     font-weight: 700;
     padding: 1%;
     color: #DCD7C9;
@@ -29,7 +29,7 @@ const StyledName = styled.p`
 const StyledEmail = styled.p`
     color: #DCD7C9;
     padding: 1%;
-    font-size: calc(2px + 1vw);
+    font-size: calc(2px + 1.5vw);
 `;
 
 type UserCardProps = {
@@ -46,8 +46,8 @@ export default function UserCard({ user }: UserCardProps) {
             {user.image && (
                 <StyledImage src={user.image} alt="Profile picture" />
             )}
-            <StyledName><strong>Name:</strong> {user.name ?? "Not provided"}</StyledName>
-            <StyledEmail><strong>Email:</strong> {user.email ?? "Not provided"}</StyledEmail>
+            <StyledName>{user.name ?? "Not provided"}</StyledName>
+            <StyledEmail>{user.email ?? "Not provided"}</StyledEmail>
             <SignOutButton />
         </StyledCard>
     );
