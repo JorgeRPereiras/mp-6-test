@@ -1,24 +1,25 @@
 import SignOutButton from "@/components/SignOutButton";
 
 type UserCardProps = {
-    user: {
-        name?: string | null;
-        email?: string | null;
-        image?: string | null;
-        username?: string;
-    };
+    name?: string | null;
+    username?: string;
+    email?: string | null;
+    image?: string | null;
 };
 
-export default function UserCard({ user }: UserCardProps) {
+export default function UserCard({ name, username, email, image }: UserCardProps) {
     return (
         <div>
-            {user.image && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={user.image} alt="Profile picture" width={96} height={96} />
+            {/* Display profile picture if available */}
+            {image && (
+                <img src={image} alt="Profile" />
             )}
-            <p><strong>Name:</strong> {user.name ?? "Not provided"}</p>
-            <p><strong>Username:</strong> {user.username}</p>
-            <p><strong>Email:</strong> {user.email ?? "Not provided"}</p>
+            {/* Display name if available */}
+            {name && <p>{name}</p>}
+            {/* Display GitHub username */}
+            <p>@{username}</p>
+            {/* Display email or fallback message */}
+            <p>{email ?? "No public email"}</p>
             <SignOutButton />
         </div>
     );
