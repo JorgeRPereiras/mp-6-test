@@ -1,6 +1,12 @@
 import { signOut } from "@/auth";
 import styled from "styled-components";
 
+const StyledForm = styled.form`
+    display: flex;
+    justify-content: center;
+    width: 100%;
+`;
+
 const StyledButton = styled.button`
     background-color: #F0EDE5;
     color: #2C3639;
@@ -14,13 +20,13 @@ const StyledButton = styled.button`
 
 export default function SignOutButton() {
     return (
-        <form
+        <StyledForm
             action={async () => {
                 "use server";
                 await signOut({ redirectTo: "/" });
             }}
         >
             <StyledButton type="submit">Sign out</StyledButton>
-        </form>
+        </StyledForm>
     );
 }

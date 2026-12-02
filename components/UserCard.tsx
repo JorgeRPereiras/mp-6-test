@@ -14,7 +14,7 @@ const StyledCard = styled.div`
 `;
 
 const StyledImage = styled.img`
-    border-radius: 50%;
+    border-radius: 12px;
     max-width: 30%;
     border: 3px solid #2C3639;
 `;
